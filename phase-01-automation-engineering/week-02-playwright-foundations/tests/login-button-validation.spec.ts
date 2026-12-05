@@ -1,10 +1,15 @@
-
 import { test, expect } from '@playwright/test';
 
-test('TC-LOGIN-001: verify required field validation on empty submission', async ({ page }) => {
+test.describe('Rysenova Login Validation', () => {
 
-    await page.goto('https://trms.rn-fe-stage.hq.kuiperz.dev/login');
+  test.beforeEach(async ({ page }) => {
+    await page.goto(
+      'https://trms.rn-fe-stage.hq.kuiperz.dev/login'
+    );
+  });
 
+  test('TC-LOGIN-001: Empty credentials', async ({ page }) => {
+    // Move your existing TC-LOGIN-001 test logic here
     const username = page.locator('[data-test-id="user_name"]');
     const password = page.locator('[data-test-id="password"]');
     const loginButton = page.locator('[data-test-id="sign-in-btn"]');
@@ -23,12 +28,10 @@ test('TC-LOGIN-001: verify required field validation on empty submission', async
 
     // Verify user remains on login page
     await expect(page).toHaveURL(/\/login$/);
-});
+  });
 
-test('TC-LOGIN-002: verify password validation when username is provided', async ({ page }) => {
-
-    await page.goto('https://trms.rn-fe-stage.hq.kuiperz.dev/login');
-
+  test('TC-LOGIN-002: Username only', async ({ page }) => {
+    // Move your existing TC-LOGIN-002 test logic here
     const username = page.locator('[data-test-id="user_name"]');
     const password = page.locator('[data-test-id="password"]');
     const loginButton = page.locator('[data-test-id="sign-in-btn"]');
@@ -48,13 +51,11 @@ test('TC-LOGIN-002: verify password validation when username is provided', async
 
     // Verify user remains on login page
     await expect(page).toHaveURL(/\/login$/);
-});
+  });
 
-test('TC-LOGIN-003: verify username validation when password is provided', async ({ page }) => {
-
-  await page.goto('https://trms.rn-fe-stage.hq.kuiperz.dev/login');
-
-  const username = page.locator('[data-test-id="user_name"]');
+  test('TC-LOGIN-003: Password only', async ({ page }) => {
+    // Move your existing TC-LOGIN-003 test logic here
+    const username = page.locator('[data-test-id="user_name"]');
   const password = page.locator('[data-test-id="password"]');
   const loginButton = page.locator('[data-test-id="sign-in-btn"]');
 
@@ -76,14 +77,11 @@ test('TC-LOGIN-003: verify username validation when password is provided', async
 
   // Verify user remains on login page
   await expect(page).toHaveURL(/\/login$/);
-});
+  });
 
-
-test('TC-LOGIN-004: investigate authentication with populated fields', async ({ page }) => {
-
-  await page.goto('https://trms.rn-fe-stage.hq.kuiperz.dev/login');
-
-  const username = page.locator('[data-test-id="user_name"]');
+  test('TC-LOGIN-004: Both fields filled', async ({ page }) => {
+    // Keep your existing investigation logic here
+    const username = page.locator('[data-test-id="user_name"]');
   const password = page.locator('[data-test-id="password"]');
   const loginButton = page.locator('[data-test-id="sign-in-btn"]');
 
@@ -121,6 +119,6 @@ test('TC-LOGIN-004: investigate authentication with populated fields', async ({ 
   // Observe application behavior
   console.log('URL after submission:', page.url());
   console.log('Page text:', await page.locator('body').innerText());
+  });
 
 });
-
